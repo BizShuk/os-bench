@@ -9,6 +9,7 @@
     "build": "go build -o bin/os-bench .",
     "install": "go install .",
     "lint": "gofmt -l . && go vet ./... && GOOS=linux go vet ./...",
-    "clean": "rm -rf bin"
+    "clean": "rm -rf bin",
+    "run:setup": "./scripts/run.sh"
   }
 }
