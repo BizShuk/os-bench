@@ -1,0 +1,7 @@
+{
+  "bench_duration": "3s",
+  "bench_dir": "",
+  "bench_disk_size_mb": 256,
+  "bench_only": [],
+  "bench_json": false
+}

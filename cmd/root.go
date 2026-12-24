@@ -6,6 +6,7 @@ import (
 
 	gosdkcmd "github.com/bizshuk/gosdk/cmd"
 	"github.com/bizshuk/gosdk/config"
+	_ "github.com/bizshuk/os-bench/config/example"
 	"github.com/spf13/cobra"
 )
 

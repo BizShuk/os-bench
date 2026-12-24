@@ -27,6 +27,8 @@ svc/report/             # 報告存取: Save / Load / List / Resolve
 | `--only` | `bench_only` / `BENCH_ONLY` | 全部 |
 | `--json` | `bench_json` / `BENCH_JSON` | `false` |
 
+`config/example/settings.example.json` 列出全部 key, 值等於上表預設; `os-bench config default` 把它複製到設定目錄。
+
 key 一律帶 `bench_` 前綴, 避開 `DIR` 之類的通用環境變數被 AutomaticEnv 撿到。
 
 ## 關鍵決策 (Key Decisions)
