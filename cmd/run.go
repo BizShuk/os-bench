@@ -9,7 +9,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/bizshuk/gosdk/config"
+	"github.com/bizshuk/gosdk/v2/config"
 	"github.com/bizshuk/os-bench/model"
 	"github.com/bizshuk/os-bench/svc/bench"
 	"github.com/bizshuk/os-bench/svc/host"

@@ -5,7 +5,7 @@ import (
 	"io"
 	"strconv"
 
-	"github.com/bizshuk/gosdk/tui"
+	"github.com/bizshuk/gosdk/v2/tui"
 	"github.com/bizshuk/os-bench/model"
 )
 

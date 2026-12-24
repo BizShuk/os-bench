@@ -4,8 +4,8 @@ import (
 	"fmt"
 	"os"
 
-	gosdkcmd "github.com/bizshuk/gosdk/cmd"
-	"github.com/bizshuk/gosdk/config"
+	gosdkcmd "github.com/bizshuk/gosdk/v2/cmd"
+	"github.com/bizshuk/gosdk/v2/config"
 	_ "github.com/bizshuk/os-bench/config/example"
 	"github.com/spf13/cobra"
 )

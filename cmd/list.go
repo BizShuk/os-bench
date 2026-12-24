@@ -6,8 +6,8 @@ import (
 	"path/filepath"
 	"strconv"
 
-	"github.com/bizshuk/gosdk/config"
-	"github.com/bizshuk/gosdk/tui"
+	"github.com/bizshuk/gosdk/v2/config"
+	"github.com/bizshuk/gosdk/v2/tui"
 	"github.com/bizshuk/os-bench/svc/report"
 	"github.com/spf13/cobra"
 )
