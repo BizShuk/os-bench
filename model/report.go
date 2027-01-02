@@ -16,6 +16,7 @@ const (
 // Report 是一次完整量測的結果: 主機資訊、量測設定與所有指標。
 type Report struct {
 	SchemaVersion int       `json:"schema_version"`
+	Version       string    `json:"version"`
 	GeneratedAt   time.Time `json:"generated_at"`
 	ElapsedSec    float64   `json:"elapsed_sec"`
 	Host          Host      `json:"host"`

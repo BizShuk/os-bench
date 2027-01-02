@@ -28,6 +28,9 @@ func renderReport(w io.Writer, r model.Report) {
 	if h.Virtualization != "" {
 		hostTable.Rows = append(hostTable.Rows, []tui.Cell{"virtualization", h.Virtualization})
 	}
+	if r.Version != "" {
+		hostTable.Rows = append(hostTable.Rows, []tui.Cell{"version", r.Version})
+	}
 	hostTable.Draw(w, false, false)
 
 	results := tui.Table{

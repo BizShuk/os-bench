@@ -39,6 +39,7 @@ os-bench run --only disk --dir /var/lib     # 量服務資料實際所在的磁�
 os-bench run --duration 1s --json > r.json  # 輸出 JSON 給其他工具
 os-bench list
 os-bench show mac-server-20260925T130310Z
+os-bench compare <base> <target>            # 逐指標比較兩份報告, 標示 better / worse
 ```
 
 ## 解讀注意 (Caveats)

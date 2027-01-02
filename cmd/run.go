@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"os"
 	"os/signal"
+	"runtime/debug"
 	"slices"
 	"strings"
 	"time"
@@ -64,6 +65,7 @@ var RunCmd = &cobra.Command{
 
 		r := model.Report{
 			SchemaVersion: model.SCHEMA_VERSION,
+			Version:       appVersion(),
 			GeneratedAt:   start,
 			ElapsedSec:    time.Since(start).Seconds(),
 			Host:          h,
@@ -93,6 +95,41 @@ var RunCmd = &cobra.Command{
 
 // memoryFilesystems 是存放在記憶體的檔案系統, 在上面量磁碟沒有意義。
 var memoryFilesystems = []string{"tmpfs", "ramfs"}
+
+// appVersion 優先取 Go module version (go install @vX.Y.Z), 本地建置則退回 git revision。
+func appVersion() string {
+	info, ok := debug.ReadBuildInfo()
+	return formatBuildVersion(info, ok)
+}
+
+func formatBuildVersion(info *debug.BuildInfo, ok bool) string {
+	if !ok || info == nil {
+		return "dev"
+	}
+	if v := info.Main.Version; v != "" && v != "(devel)" {
+		return v
+	}
+	var rev string
+	var dirty bool
+	for _, s := range info.Settings {
+		switch s.Key {
+		case "vcs.revision":
+			rev = s.Value
+		case "vcs.modified":
+			dirty = s.Value == "true"
+		}
+	}
+	if rev == "" {
+		return "dev"
+	}
+	if len(rev) > 7 {
+		rev = rev[:7]
+	}
+	if dirty {
+		rev += "-dirty"
+	}
+	return rev
+}
 
 // splitList 同時接受 --only cpu --only disk 與 --only cpu,disk 以及 BENCH_ONLY="cpu,disk"。
 func splitList(values []string) []string {
